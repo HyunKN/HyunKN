@@ -1,18 +1,44 @@
-## 
-**HyunKN/HyunKN** 
+![HyunKN · Applied AI & Backend](assets/seoul.svg)
 
-As a computer science student, I have experience with backend development using Java and Spring Boot, and I’m interested in AI-assisted development.
+<p align="center"><strong>English</strong> · <a href="./README.ko.md">한국어</a></p>
 
-Recently, I’ve been exploring Python, PyTorch, computer vision, on-device AI, and model efficiency. I’m trying to apply these interests to small project ideas and implement them through hands-on practice.
+I'm a computer science student building **AI-powered search and recommendation systems** and the backends behind them. I focus on getting relevant results to users sooner and making recommendations easy to check against the source.
 
-I still have a lot to learn, but instead of simply following tutorials, I’m trying to improve my development skills and AI utilization skills by facing real problems and solving them step by step.
+`Python` `FastAPI` `LangChain` `LangGraph` `Java` `Spring Boot` `PostgreSQL`
 
-[한국어](./README.ko.md)
+## Selected projects
 
+### [HaksaPick](https://github.com/HaksaPick/haksapick-chat) · Personalized campus notices
 
-![Java](https://img.shields.io/badge/Java-E34F26?style=for-the-badge&logo=Java&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/spring%20boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+I built the conversation flow for “Find me an AI internship” and “Tell me when the next one opens.” The first request runs a search. The second proposes a preference change that the server saves only after the student approves it.
 
+<details>
+<summary><strong>How I fixed inaccurate quotes in AI recommendations</strong></summary>
 
+When the model copied supporting passages, it sometimes added sentences that never appeared in the notice. I numbered the source sentences and asked the model to select only their IDs. The server retrieves the original text for each selected ID and displays it with the recommendation.
 
-![My GitHub stats](https://github-readme-stats-eta-tan-47.vercel.app/api?username=HyunKN&count_private=true&include_all_commits=true&v=1)
+</details>
+
+<details>
+<summary><strong>How the first AI internship listing moved from 320th to 3rd</strong></summary>
+
+Processing the newest notices in batches of 30 could exhaust the daily analysis budget before the system reached relevant listings. I changed the SQL query to prioritize titles matching the student's approved interests before selecting a batch.
+
+| Candidates | Newest first | Interests first |
+| ---: | ---: | ---: |
+| 2,313 | 320th | 3rd |
+| 2,318 | 325th | 1st |
+
+Each row shows where the first title mentioning an AI internship appeared in one observed job. I kept both candidate pools intact and measured retrieval order before model evaluation.
+
+[SQL changes and measurements](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/technical-review/2026-12-02-demo-engineering-review.md#8-추천-후보를-늦게-발견하는-문제와-sql-개선)
+
+</details>
+
+### [LocalTwin](https://github.com/HyunKN/hub-fork) · Neighborhood market analysis
+
+I mapped storefronts to Seoul's commercial districts so users could compare quarterly sales and foot traffic. The map [distinguishes missing data from zero](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md) so a gap in reporting never reads as zero visitors.
+
+### [Landmark Assistant](https://github.com/HyunKN/ondevice-landmark-assistant#experiment-evidence) · Image classification
+
+I compared eight MobileCLIP2 training configurations using five-fold cross-validation on images of 23 Seoul landmarks.
