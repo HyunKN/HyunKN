@@ -9,6 +9,12 @@
 
 ## 주요 프로젝트
 
+### [LocalTwin](https://github.com/HyunKN/hub-fork) · 서울 상권 비교 지도
+
+네이버 커넥트재단과 서울대학교가 함께 진행한 [AI Agent Challenge](https://github.com/connect-AIAgentChallenge-26-1)에서 4주간 LocalTwin을 개발하고, 마지막 날 **네이버 1784에서 프로젝트를 발표했습니다.**
+
+예비 창업자가 후보 상권을 비교할 수 있도록 점포 위치와 서울시 상권 데이터를 연결했습니다. 지도에서 [분기별 매출과 유동인구, 경쟁 점포 수, 개업·폐업 현황](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md)을 함께 살펴볼 수 있습니다.
+
 ### [학사픽](https://github.com/HaksaPick/haksapick-chat) · 학사 공지 검색과 개인화 추천
 
 “AI 인턴 공지를 찾아줘”라고 하면 바로 검색하고, “다음에도 알려줘”라고 하면 추천 조건을 제안하도록 설계했습니다. 학생이 변경안을 승인해야 서버가 설정을 저장합니다.
@@ -35,10 +41,6 @@
 [SQL 변경 과정과 측정 기록](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/technical-review/2026-12-02-demo-engineering-review.md#8-추천-후보를-늦게-발견하는-문제와-sql-개선)
 
 </details>
-
-### [LocalTwin](https://github.com/HyunKN/hub-fork) · 서울 상권 비교 지도
-
-점포 위치를 서울시 상권 경계와 연결해 매출과 유동인구를 분기별로 비교할 수 있게 했습니다. 자료가 없는 분기를 방문자가 0명인 분기로 오해하지 않도록 [결측값과 실제 0을 구분해 표시했습니다](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md).
 
 ### [Landmark Assistant](https://github.com/HyunKN/ondevice-landmark-assistant#experiment-evidence) · 이미지 분류 모델 평가
 

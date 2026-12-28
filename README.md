@@ -8,6 +8,12 @@ I'm a computer science student building **AI-powered search and recommendation s
 
 ## Selected projects
 
+### [LocalTwin](https://github.com/HyunKN/hub-fork) · Neighborhood market analysis
+
+I built LocalTwin during the four-week [AI Agent Challenge](https://github.com/connect-AIAgentChallenge-26-1), organized by NAVER Connect Foundation and Seoul National University. On the final day, **I presented the project at NAVER 1784.**
+
+I linked storefront locations to Seoul’s commercial district data so prospective business owners could compare neighborhoods. The map shows [quarterly sales, foot traffic, competitor counts, and business openings and closures](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md).
+
 ### [HaksaPick](https://github.com/HaksaPick/haksapick-chat) · Personalized campus notices
 
 I built the conversation flow for “Find me an AI internship” and “Tell me when the next one opens.” The first request runs a search. The second proposes a preference change that the server saves only after the student approves it.
@@ -34,10 +40,6 @@ Each row shows where the first title mentioning an AI internship appeared in one
 [SQL changes and measurements](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/technical-review/2026-12-02-demo-engineering-review.md#8-추천-후보를-늦게-발견하는-문제와-sql-개선)
 
 </details>
-
-### [LocalTwin](https://github.com/HyunKN/hub-fork) · Neighborhood market analysis
-
-I mapped storefronts to Seoul's commercial districts so users could compare quarterly sales and foot traffic. The map [distinguishes missing data from zero](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md) so a gap in reporting never reads as zero visitors.
 
 ### [Landmark Assistant](https://github.com/HyunKN/ondevice-landmark-assistant#experiment-evidence) · Image classification
 
