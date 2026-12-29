@@ -2,21 +2,35 @@
 
 <p align="center"><strong>English</strong> · <a href="./README.ko.md">한국어</a></p>
 
-I'm a computer science student building **AI-powered search and recommendation systems** and the backends behind them. I focus on getting relevant results to users sooner and making recommendations easy to check against the source.
+I'm a computer science student focused on **machine learning experiments and LLM engineering**. I compare models under consistent conditions and improve search tools by studying where users get stuck.
 
-`Python` `FastAPI` `LangChain` `LangGraph` `Java` `Spring Boot` `PostgreSQL`
+`Python` `PyTorch` `LangChain` `LangGraph` `FastAPI` `Java` `Spring Boot` `PostgreSQL`
 
 ## Selected projects
 
-### [LocalTwin](https://github.com/HyunKN/hub-fork) · Neighborhood market analysis
+### [Landmark Assistant](https://github.com/HyunKN/ondevice-landmark-assistant#experiment-evidence) · ML experiment design and model evaluation
 
-I built LocalTwin during the four-week [AI Agent Challenge](https://github.com/connect-AIAgentChallenge-26-1), organized by NAVER Connect Foundation and Seoul National University. On the final day, **I presented the project at NAVER 1784.**
+I compared **eight MobileCLIP2 training configurations using five-fold cross-validation** to classify 23 Seoul landmarks. I varied model size, fine-tuning strategy and loss function, and tracked the data split seed, checkpoint and metrics for each run.
 
-I linked storefront locations to Seoul’s commercial district data so prospective business owners could compare neighborhoods. The map shows [quarterly sales, foot traffic, competitor counts, and business openings and closures](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md).
+<details>
+<summary><strong>How did I choose between models just 0.20 percentage points apart?</strong></summary>
 
-### [HaksaPick](https://github.com/HaksaPick/haksapick-chat) · Personalized campus notices
+S4 scored slightly higher when I compared the two models under the same full fine-tuning setup.
 
-I built the conversation flow for “Find me an AI internship” and “Tell me when the next one opens.” The first request runs a search. The second proposes a preference change that the server saves only after the student approves it.
+| Model | Mean validation Top-1 across five folds | Image encoder parameters |
+| --- | ---: | ---: |
+| S3 | 98.85% | 125.1M |
+| S4 | 99.05% | 321.6M |
+
+I chose **S3** because its image encoder has about 61% fewer parameters and the accuracy gap was small. These scores measure classification among the 23 known landmarks.
+
+[Experiment results and selection criteria](https://github.com/HyunKN/ondevice-landmark-assistant#why-the-app-uses-s3)
+
+</details>
+
+### [HaksaPick](https://github.com/HaksaPick/haksapick-chat) · LLM engineering for campus recommendations
+
+I used LangChain to connect Claude to a campus notice service. Claude interprets student interests and eligibility criteria. The server checks the evidence against the original notice and makes the final recommendation. It flags unclear eligibility or deadlines for review and saves preference changes only with student approval.
 
 <details>
 <summary><strong>How I fixed inaccurate quotes in AI recommendations</strong></summary>
@@ -41,6 +55,12 @@ Each row shows where the first title mentioning an AI internship appeared in one
 
 </details>
 
-### [Landmark Assistant](https://github.com/HyunKN/ondevice-landmark-assistant#experiment-evidence) · Image classification
+### Nubi · Designing a Gyeongbokgung Palace guide around visitor needs
 
-I compared eight MobileCLIP2 training configurations using five-fold cross-validation on images of 23 Seoul landmarks.
+During prototype testing, we found that visitors who photographed a palace hall might want its name or the meaning of the inscription above the door. My team and I added a way for visitors to **choose a location and topic directly** so they could explore inscriptions or decorative paintwork even when photo recognition failed.
+
+### [LocalTwin](https://github.com/HyunKN/hub-fork) · Neighborhood market analysis
+
+I built LocalTwin during the four-week [AI Agent Challenge](https://github.com/connect-AIAgentChallenge-26-1), organized by NAVER Connect Foundation and Seoul National University. On the final day, **I presented the project at NAVER 1784.**
+
+I linked storefront locations to Seoul’s commercial district data so prospective business owners could compare neighborhoods. The map shows [quarterly sales, foot traffic, competitor counts, and business openings and closures](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md).
