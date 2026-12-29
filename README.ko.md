@@ -65,3 +65,9 @@ LangChain으로 연결한 Claude가 학생의 관심사와 지원 자격을 해�
 네이버 커넥트재단과 서울대학교가 함께 진행한 [AI Agent Challenge](https://github.com/connect-AIAgentChallenge-26-1)에서 4주간 LocalTwin을 개발하고, 마지막 날 **네이버 1784에서 프로젝트를 발표했습니다.**
 
 예비 창업자가 후보 상권을 비교할 수 있도록 점포 위치와 서울시 상권 데이터를 연결했습니다. 지도에서 [분기별 매출과 유동인구, 경쟁 점포 수, 개업·폐업 현황](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md)을 함께 살펴볼 수 있습니다.
+
+## 기술 블로그
+
+프로젝트에서 배운 기술과 실험 과정, 문제를 해결한 방법을 기록합니다.
+
+**[티스토리 블로그 바로가기 ↗](https://doryo.tistory.com/)**

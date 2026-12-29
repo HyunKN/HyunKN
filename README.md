@@ -64,3 +64,9 @@ During prototype testing, we found that visitors who photographed a palace hall 
 I built LocalTwin during the four-week [AI Agent Challenge](https://github.com/connect-AIAgentChallenge-26-1), organized by NAVER Connect Foundation and Seoul National University. On the final day, **I presented the project at NAVER 1784.**
 
 I linked storefront locations to Seoul’s commercial district data so prospective business owners could compare neighborhoods. The map shows [quarterly sales, foot traffic, competitor counts, and business openings and closures](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md).
+
+## Blog
+
+I write about what I learn from my projects, the experiments I run, and how I solve problems along the way.
+
+**[Read my blog on Tistory (in Korean) ↗](https://doryo.tistory.com/)**
