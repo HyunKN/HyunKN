@@ -69,3 +69,7 @@ I linked storefront locations to Seoul’s public data so prospective business o
 ## Tools I use
 
 `Python` `PyTorch` `LangChain` `LangGraph` `FastAPI` `Java` `Spring Boot` `PostgreSQL`
+
+---
+
+**[SSACTHREE Book Store](https://github.com/nhnacademy-be7-Ssacthree)** · I worked with six teammates to build an online bookstore using Java and Spring Boot in NHN Academy’s 7th backend cohort.

@@ -69,3 +69,7 @@ Claude가 추천 근거를 옮겨 적을 때 원문에 없는 표현을 덧붙�
 ## 사용 기술
 
 `Python` `PyTorch` `LangChain` `LangGraph` `FastAPI` `Java` `Spring Boot` `PostgreSQL`
+
+---
+
+**[싹쓰리 온라인 서점](https://github.com/nhnacademy-be7-Ssacthree)** · NHN 아카데미 백엔드 7기에서 Java와 Spring Boot로 개발한 7인 팀 프로젝트입니다.
