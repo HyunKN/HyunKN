@@ -13,7 +13,16 @@
 
 > “학부생이 지원할 수 있는 AI 인턴 공지를 찾아주고, 다음 모집도 알려줘.”
 
-팀에서 공지 검색과 개인화를 맡았습니다. Claude가 한 문장에 담긴 두 요청을 구분하면 LangGraph가 각각의 처리 흐름을 정합니다. **이번 공지**는 SQL과 BM25로 바로 찾고, **다음 모집 알림**은 학생에게 설정 변경안을 먼저 보여줍니다. 학생이 승인하면 서버가 소유자와 설정 버전을 확인한 뒤 저장합니다.
+팀에서 공지 검색과 개인화를 맡았습니다. Claude가 한 문장에 담긴 두 요청을 구분하면 LangGraph가 각각의 처리 흐름을 정합니다. **지금 필요한 공지**는 SQL과 BM25로 바로 찾고, **다음 모집 알림**을 등록하기 전에는 학생에게 설정 변경안을 보여줍니다. 학생이 승인하면 서버가 소유자와 설정 버전을 확인한 뒤 저장합니다.
+
+<details>
+<summary><strong>모델이 공지에 없는 문장을 인용하는 문제를 어떻게 해결했을까?</strong></summary>
+
+Claude가 추천 근거를 옮겨 적을 때 원문에 없는 표현을 덧붙이는 경우가 있었습니다. 공지의 각 구절에 번호를 붙이고 Claude는 근거가 되는 번호만 고르도록 바꿨습니다. 서버는 해당 구절을 원문에서 그대로 가져오고, 유효하지 않은 번호는 거부합니다.
+
+[원문 조회 코드](https://github.com/HaksaPick/haksapick-chat/blob/main/core/app/notice/notice_evidence.py) · [잘못된 인용 검증 테스트](https://github.com/HaksaPick/haksapick-chat/blob/main/core/tests/test_notice_evidence_ids.py)
+
+</details>
 
 <details>
 <summary><strong>첫 AI 인턴 공지는 왜 320번째에 있었을까?</strong></summary>
@@ -31,15 +40,9 @@
 
 [승인 흐름 설계](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/B_DIALOGUE_APPROVAL_DESIGN.md) · [SQL 측정 기록](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/technical-review/2026-12-02-demo-engineering-review.md#8-추천-후보를-늦게-발견하는-문제와-sql-개선) · [시연 화면](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/evidence/demo-20261202/README.md)
 
-### [Mimir-Skills](https://github.com/HyunKN/Mimir-Skills) · 코딩 에이전트의 작업 인계와 검증
-
-코딩 에이전트가 진행 중인 작업을 인계하고, PR의 변경 이유를 설명하고, CI 실패를 조사할 때 쓰는 스킬을 만들었습니다. 예를 들어 시간 초과로 실패한 Linux 작업이 재실행에서 통과하면, 원인은 미확인으로 남기고 다음 세 번의 실행에서 무엇을 살펴볼지 기록합니다.
-
-[작업 인계 스킬](https://github.com/HyunKN/Mimir-Skills/blob/main/skills/prepare-handoff/SKILL.md) · [CI 조사 예시](https://github.com/HyunKN/Mimir-Skills/blob/main/examples/linux-ci-rerun-watch/.ai/records/decisions/dec-20260316-linux-ci-rerun-watch-001.json)
-
 ### [Landmark Assistant](https://github.com/HyunKN/ondevice-landmark-assistant) · 이미지와 텍스트로 서울 명소 찾기
 
-서울 명소 23곳을 대상으로 MobileCLIP2의 학습 조건 8가지를 5겹 교차 검증으로 비교했습니다. **총 40번의 학습**에서 얻은 검증 정확도와 모델 크기를 비교해 S3를 고르고, ONNX Runtime으로 이미지·텍스트 인코더를 Android 앱에 연결했습니다.
+서울 명소 23곳을 대상으로 MobileCLIP2의 학습 조건 8가지를 5겹 교차 검증으로 비교했습니다. **40회 학습** 결과와 모델 크기를 바탕으로 S3를 선택하고, ONNX Runtime으로 이미지·텍스트 인코더를 Android 앱에 연결했습니다.
 
 <details>
 <summary><strong>검증 정확도가 더 높은 S4 대신 S3를 선택한 이유는?</strong></summary>
@@ -55,10 +58,13 @@
 
 [실험 결과](https://github.com/HyunKN/ondevice-landmark-assistant#experiment-evidence) · [배포 과정에서 확인한 점](https://github.com/HyunKN/ondevice-landmark-assistant#deployment-findings)
 
-## 그 밖의 작업
+### 누비 · 사진으로 시작하는 경복궁 가이드
 
-- **[LocalTwin](https://github.com/HyunKN/hub-fork)** — 예비 창업자가 후보 지역을 비교할 수 있도록 점포 위치와 서울시 상권 데이터를 연결했습니다. AI Agent Challenge에서 개발하고 네이버 1784에서 발표했습니다.
-- **누비** — 경복궁 전각을 찍은 관람객이 궁금한 건 현판의 뜻일 수도 있습니다. 팀원들과 함께 사진 인식에 실패해도 장소와 주제를 직접 골라 설명을 읽을 수 있게 했습니다.
+시제품을 테스트하면서 같은 전각을 찍어도 어떤 관람객은 건물 이름을, 다른 관람객은 현판의 뜻을 궁금해한다는 걸 알게 됐습니다. 팀원들과 함께 **장소와 주제를 직접 고르는 기능**을 추가해 사진 인식에 실패해도 원하는 설명을 읽을 수 있게 했습니다.
+
+### [LocalTwin](https://github.com/HyunKN/hub-fork) · 서울 상권 비교 지도
+
+예비 창업자가 후보 지역을 비교할 수 있도록 점포 위치와 서울시 상권 데이터를 연결했습니다. 지도에서 [분기별 매출과 유동인구, 주변 경쟁 점포 수](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md)를 함께 볼 수 있습니다. 4주간 AI Agent Challenge에서 개발하고 **네이버 1784**에서 발표했습니다.
 
 ## 사용 기술
 

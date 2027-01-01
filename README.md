@@ -16,6 +16,15 @@ I'm a computer science student building AI applications. I work on how models fi
 I built the search and personalization features for our team’s campus notice service. Claude identifies two requests in that sentence. LangGraph routes each one separately. **Search runs immediately** using SQL and BM25. **Future alerts require approval**, so the student sees a proposed change first. The server checks ownership and the settings version before saving approved changes.
 
 <details>
+<summary><strong>How do I keep quotes faithful to the original notice?</strong></summary>
+
+Claude sometimes added words when copying a passage. I gave each source passage an ID and asked Claude to select the IDs supporting its answer. The server retrieves the exact text and rejects invalid references.
+
+[Source lookup](https://github.com/HaksaPick/haksapick-chat/blob/main/core/app/notice/notice_evidence.py) · [Tests for invalid references](https://github.com/HaksaPick/haksapick-chat/blob/main/core/tests/test_notice_evidence_ids.py)
+
+</details>
+
+<details>
 <summary><strong>Why was the first AI internship notice 320th in line?</strong></summary>
 
 We processed 30 notices at a time, newest first. The daily model budget could run out before we reached a relevant notice. I changed the SQL ordering to prioritize titles matching approved interests and computed the exclusion keys once per query.
@@ -30,12 +39,6 @@ These are the positions of the first title mentioning an AI internship in two ob
 </details>
 
 [Approval flow](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/B_DIALOGUE_APPROVAL_DESIGN.md) · [SQL measurements](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/technical-review/2026-12-02-demo-engineering-review.md#8-추천-후보를-늦게-발견하는-문제와-sql-개선) · [Demo screenshots](https://github.com/HaksaPick/haksapick-chat/blob/main/docs/evidence/demo-20261202/README.md)
-
-### [Mimir-Skills](https://github.com/HyunKN/Mimir-Skills) · Coding agent workflows
-
-I wrote reusable skills for handing off unfinished work, explaining pull requests, and investigating CI failures. In one example, a Linux job times out and passes on retry. The agent records what happened, leaves the cause open, and tells the next reviewer which three runs to watch.
-
-[Handoff skill](https://github.com/HyunKN/Mimir-Skills/blob/main/skills/prepare-handoff/SKILL.md) · [Sample CI investigation](https://github.com/HyunKN/Mimir-Skills/blob/main/examples/linux-ci-rerun-watch/.ai/records/decisions/dec-20260316-linux-ci-rerun-watch-001.json)
 
 ### [Landmark Assistant](https://github.com/HyunKN/ondevice-landmark-assistant) · Image and text search
 
@@ -55,10 +58,13 @@ I chose S3 for its **61% smaller image encoder** by parameter count. The gap was
 
 [Experiment results](https://github.com/HyunKN/ondevice-landmark-assistant#experiment-evidence) · [Deployment findings](https://github.com/HyunKN/ondevice-landmark-assistant#deployment-findings)
 
-## More work
+### Nubi · A visual guide to Gyeongbokgung Palace
 
-- **[LocalTwin](https://github.com/HyunKN/hub-fork)** — I connected storefront locations to Seoul’s commercial district data so prospective business owners could compare neighborhoods. I presented the project at NAVER 1784 during the AI Agent Challenge.
-- **Nubi** — A visitor photographing a palace hall might want to read its inscription. Our team added manual place and topic selection so visitors could explore Gyeongbokgung even when photo recognition failed.
+Two visitors can take the same photo and have different questions. One wants the name of the hall. The other wants to know what the inscription above the door means. After testing the prototype, our team added a way to **choose a place and a topic directly**, even when the model couldn’t identify the building.
+
+### [LocalTwin](https://github.com/HyunKN/hub-fork) · Comparing Seoul’s commercial districts
+
+I linked storefront locations to Seoul’s public data so prospective business owners could compare [quarterly sales, foot traffic, and nearby competitors](https://github.com/HyunKN/hub-fork/blob/main/docs/features/market-analysis.md) on a map. I built LocalTwin during the four-week AI Agent Challenge and presented it at **NAVER 1784**.
 
 ## Tools I use
 
