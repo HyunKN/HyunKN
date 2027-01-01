@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="288" viewBox="0 0 1200 288" role="img" aria-labelledby="name desc">
-<title id="name">HyunKN — Applied AI &amp; Backend</title>
+<title id="name">HyunKN — AI Engineer</title>
 <desc id="desc">The sun sets behind Namsan Tower, Seoul rooftops and a traditional pavilion.</desc>
 <defs>
 <linearGradient id="sky" x1=".1" y1="0" x2=".55" y2="1"><stop stop-color="#111930"/><stop offset=".45" stop-color="#263365"/><stop offset=".74" stop-color="#865e99"/><stop offset="1" stop-color="#ff996a"/></linearGradient>
@@ -563,6 +563,8 @@
 <rect x="-85" y="249" width="170" height="40" fill="#111831" opacity="1"/>
 </g><rect y="277" width="1200" height="11" fill="#111831"/><rect width="1200" height="288" fill="url(#fade)"/>
 <g font-family="Arial,Helvetica,sans-serif">
-<text x="59" y="148" fill="#fff9ed" font-size="94" letter-spacing="-4" font-weight="700">HyunKN</text>
-<text x="64" y="203" fill="#d3defc" font-size="30" letter-spacing="1">Applied AI &amp; Backend</text>
-</g><rect x="65" y="53" width="48" height="5" fill="#ffab76"/></svg>
+  <text x="56" y="149" fill="#fff9ed" font-size="104" letter-spacing="-5" font-weight="700">HyunKN</text>
+  <path d="M64 200H106" stroke="#ffab76" stroke-width="5"/>
+  <text x="125" y="213" fill="#ffdbb9" font-size="39" font-weight="600" letter-spacing="0.5">AI Engineer</text>
+</g>
+</svg>
